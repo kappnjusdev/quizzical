@@ -21,7 +21,6 @@ export default function QuizPage() {
   const score = currentQuiz?.filter(
     (item) => item.answers[item.your_answer] === item.correct_answer,
   ).length;
-  console.log("score: ", score);
 
   useEffect(() => {
     // call trivia API

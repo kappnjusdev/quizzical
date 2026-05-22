@@ -23,12 +23,16 @@ export default function Question(props) {
         ans !== props.correctAnswer &&
         "incorrect",
     );
+    const isDisabled = props.isChecked && className !== "choice-btn correct";
     return (
       <button
         className={className}
         key={index}
         id={props.id}
         onClick={() => props.selectAnswer(props.id, index)}
+        disabled={isDisabled}
+        aria-label={`Currently selected answer: ${he.decode(ans)}`}
+        aria-disabled={isDisabled}
       >
         {he.decode(ans)}
       </button>
@@ -39,6 +43,15 @@ export default function Question(props) {
     <div className="question-wrapper">
       <h3>{props.question}</h3>
       <div className="choice-wrapper">{choices}</div>
+      {props.isChecked && (
+        <section className="sr-only" aria-live="polite" role="status">
+          <p>
+            {props.answers[props.yourAnswer] === props.correctAnswer
+              ? `Correct! ${props.correctAnswer} is the right answer.`
+              : `Sorry, the correct answer is ${props.correctAnswer}`}
+          </p>
+        </section>
+      )}
     </div>
   );
 }
