@@ -1,0 +1,75 @@
+* {
+  font-family: "Karla", sans-serif;
+  color: #293264;
+}
+
+body {
+  background: #f5f7fb;
+  background-image:
+    url("/images/yellow-blob.png"), url("/images/blue-blob.png");
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-position:
+    top right,
+    bottom left;
+  /* border: 1px solid red; */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+#root {
+  /* border: 1px solid blue; */
+}
+
+header {
+  text-align: center;
+}
+
+header > h1 {
+  margin-bottom: 7px;
+}
+
+header > h2 {
+  font-weight: 400;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  margin: 0 auto 30px auto;
+}
+
+header > .start-quiz-btn {
+  background: #4d5b9e;
+  color: #f5f7fb;
+  width: 100%;
+  border-radius: 15px;
+  border: none;
+  padding: 1rem;
+  font-family: "Inter", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+header > .start-quiz-btn:hover {
+  cursor: pointer;
+}
+
+main {
+  padding: 30px 70px;
+}
+
+section.quiz > h3 {
+  font-size: 1rem;
+}
+
+section.quiz > button.choice-btn {
+  font-family: "Inter", sans-serif;
+  font-size: 0.64rem;
+  font-weight: 500;
+  color: #293264;
+  background: none;
+  border: 1px solid #4d5b9e;
+  border-radius: 8px;
+  padding: 4px 8px;
+}
