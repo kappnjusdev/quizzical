@@ -12,7 +12,6 @@ body {
   background-position:
     top right,
     bottom left;
-  /* border: 1px solid red; */
   display: flex;
   justify-content: center;
   align-items: center;
@@ -21,7 +20,7 @@ body {
 }
 
 #root {
-  /* border: 1px solid blue; */
+  padding: 30px 70px;
 }
 
 header {
@@ -39,10 +38,15 @@ header > h2 {
   margin: 0 auto 30px auto;
 }
 
+button:hover {
+  cursor: pointer;
+}
+
 header > .start-quiz-btn {
   background: #4d5b9e;
   color: #f5f7fb;
   width: 100%;
+  max-width: 200px;
   border-radius: 15px;
   border: none;
   padding: 1rem;
@@ -51,19 +55,21 @@ header > .start-quiz-btn {
   font-weight: 500;
 }
 
-header > .start-quiz-btn:hover {
-  cursor: pointer;
-}
-
 main {
-  padding: 30px 70px;
+  margin-bottom: 1rem;
 }
 
-section.quiz > h3 {
+div.question-wrapper {
+  padding-bottom: 15px;
+  border-bottom: 1px solid #dbdef0;
+}
+
+div.question-wrapper > h3 {
   font-size: 1rem;
+  margin-top: 0.8rem;
 }
 
-section.quiz > button.choice-btn {
+button.choice-btn {
   font-family: "Inter", sans-serif;
   font-size: 0.64rem;
   font-weight: 500;
@@ -72,4 +78,58 @@ section.quiz > button.choice-btn {
   border: 1px solid #4d5b9e;
   border-radius: 8px;
   padding: 4px 8px;
+}
+
+button.choice-btn.selected {
+  background: #d6dbf5;
+  border: none;
+}
+
+button.choice-btn.correct {
+  background: #94d7a2;
+  border: none;
+}
+
+button.choice-btn.incorrect {
+  background: #f8bcbc;
+  border: none;
+}
+
+div.choice-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+footer {
+  display: flex;
+  justify-content: center;
+}
+
+.check-answers-btn {
+  background: #4d5b9e;
+  padding: 12px 24px;
+  color: white;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
+  border: none;
+  border-radius: 10px;
+}
+
+.play-again-btn {
+  background: #4d5b9e;
+  padding: 12px 32px;
+  color: white;
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 0.7rem;
+  border: none;
+  border-radius: 10px;
+}
+
+.end-game-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }

@@ -8,7 +8,7 @@ export default function App() {
     setBeginQuiz((prevState) => !prevState);
     console.log("quiz started!");
   }
-  console.log(beginQuiz);
+
   return (
     <>
       {beginQuiz ? <QuizPage /> : <StartPage startQuiz={() => startQuiz()} />}
