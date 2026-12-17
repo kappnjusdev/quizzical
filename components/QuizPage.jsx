@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import he from "he";
 import { nanoid } from "nanoid";
 import Question from "./Question";
@@ -16,6 +16,9 @@ export default function QuizPage() {
       }
    */
   const [isChecked, setIsChecked] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const headingRef = useRef(null);
+  const summaryRef = useRef(null);
 
   // derived state
   const score = currentQuiz?.filter(
@@ -27,7 +30,12 @@ export default function QuizPage() {
     fetch(
       "https://opentdb.com/api.php?amount=50&category=31&difficulty=medium&type=multiple",
     )
-      .then((response) => response.json())
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Request failed with status ${response.status}`);
+        }
+        return response.json();
+      })
       .then((data) => {
         // format relevant api data
         const formatted = data.results.map((questionData) => ({
@@ -48,16 +56,28 @@ export default function QuizPage() {
         setCurrentQuiz(
           [...formatted].sort(() => 0.5 - Math.random()).slice(0, 5),
         );
-      });
+      })
+      .catch(() => setLoadError(true));
   }, []);
 
-  if (!data) {
-    return <p>Loading...</p>;
-  }
+  // Move focus to the page heading when the quiz opens so keyboard and
+  // screen reader users land at the start of the content
+  useEffect(() => {
+    headingRef.current?.focus();
+  }, []);
+
+  // After checking answers, move focus to the score, because the
+  // "Check answers" button is removed from the page at that point
+  useEffect(() => {
+    if (isChecked) {
+      summaryRef.current?.focus();
+    }
+  }, [isChecked]);
 
   function startNewGame() {
     setCurrentQuiz(() => [...data].sort(() => 0.5 - Math.random()).slice(0, 5));
-    setIsChecked((prevCheck) => !prevCheck);
+    setIsChecked(false);
+    headingRef.current?.focus();
   }
 
   function selectAnswer(questionId, index) {
@@ -69,7 +89,7 @@ export default function QuizPage() {
   }
 
   function checkAnswers() {
-    setIsChecked((prevChecked) => !prevChecked);
+    setIsChecked(true);
   }
 
   const quizElements =
@@ -92,22 +112,38 @@ export default function QuizPage() {
   return (
     <>
       <main>
-        <section className="quiz">{quizElements}</section>
-      </main>
-      <footer>
-        {isChecked ? (
-          <div className="end-game-summary">
-            <h4>You scored {score}/5 correct answers</h4>
-            <button className="play-again-btn" onClick={startNewGame}>
-              Play again
-            </button>
-          </div>
+        <h1 className="sr-only" tabIndex={-1} ref={headingRef}>
+          Quizzical: anime and manga quiz
+        </h1>
+        {loadError ? (
+          <p role="alert">
+            Sorry, the questions could not be loaded. Please refresh the page to
+            try again.
+          </p>
+        ) : !data ? (
+          <p role="status">Loading questions...</p>
         ) : (
-          <button className="check-answers-btn" onClick={checkAnswers}>
-            Check answers
-          </button>
+          <div className="quiz">{quizElements}</div>
         )}
-      </footer>
+      </main>
+      {data && (
+        <footer>
+          {isChecked ? (
+            <div className="end-game-summary">
+              <h2 tabIndex={-1} ref={summaryRef}>
+                You scored {score}/5 correct answers
+              </h2>
+              <button className="play-again-btn" onClick={startNewGame}>
+                Play again
+              </button>
+            </div>
+          ) : (
+            <button className="check-answers-btn" onClick={checkAnswers}>
+              Check answers
+            </button>
+          )}
+        </footer>
+      )}
     </>
   );
 }

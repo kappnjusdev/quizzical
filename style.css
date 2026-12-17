@@ -15,7 +15,9 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  /* min-height (not height) so long quizzes can scroll and zoomed-in
+     content is never clipped above the top of the page */
+  min-height: 100vh;
   margin: 0;
 }
 
@@ -42,9 +44,16 @@ button:hover {
   cursor: pointer;
 }
 
+/* Visible keyboard focus indicator (WCAG 2.4.7) */
+button:focus-visible,
+h1:focus-visible,
+h2:focus-visible {
+  outline: 3px solid #293264;
+  outline-offset: 3px;
+}
+
 button:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
 }
 
 header > .start-quiz-btn {
@@ -69,35 +78,49 @@ div.question-wrapper {
   border-bottom: 1px solid #dbdef0;
 }
 
-div.question-wrapper > h3 {
+div.question-wrapper > h2 {
   font-size: 1rem;
   margin-top: 0.8rem;
 }
 
 button.choice-btn {
   font-family: "Inter", sans-serif;
-  font-size: 0.64rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: #293264;
   background: none;
   border: 1px solid #4d5b9e;
   border-radius: 8px;
-  padding: 4px 8px;
+  padding: 6px 10px;
 }
 
+/* The selected state keeps its border so it is not conveyed by a pale
+   background alone (WCAG 1.4.11 non-text contrast) */
 button.choice-btn.selected {
   background: #d6dbf5;
-  border: none;
+  border: 2px solid #4d5b9e;
 }
 
 button.choice-btn.correct {
   background: #94d7a2;
-  border: none;
+  border: 2px solid #293264;
 }
 
 button.choice-btn.incorrect {
   background: #f8bcbc;
-  border: none;
+  border: 2px solid #293264;
+}
+
+/* Answers that were not picked are dimmed once checked; the correct and
+   incorrect answers stay at full strength */
+button.choice-btn:disabled:not(.correct):not(.incorrect) {
+  opacity: 0.5;
+}
+
+p.result-text {
+  font-family: "Inter", sans-serif;
+  font-size: 0.85rem;
+  margin: 0.6rem 0 0 0;
 }
 
 div.choice-wrapper {
@@ -117,7 +140,7 @@ footer {
   color: white;
   font-family: "Inter", sans-serif;
   font-weight: 600;
-  font-size: 0.7rem;
+  font-size: 0.9rem;
   border: none;
   border-radius: 10px;
 }
@@ -128,7 +151,7 @@ footer {
   color: white;
   font-family: "Inter", sans-serif;
   font-weight: 600;
-  font-size: 0.7rem;
+  font-size: 0.9rem;
   border: none;
   border-radius: 10px;
 }
@@ -137,6 +160,11 @@ footer {
   display: flex;
   align-items: center;
   gap: 20px;
+}
+
+.end-game-summary > h2 {
+  font-size: 1rem;
+  margin: 0;
 }
 
 .sr-only {

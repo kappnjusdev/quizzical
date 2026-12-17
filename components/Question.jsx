@@ -13,45 +13,68 @@ import { clsx } from "clsx";
    - isChecked: boolean
  */
 export default function Question(props) {
+  const headingId = `${props.id}-heading`;
+  const isAnswered = props.yourAnswer !== null;
+  const answeredCorrectly =
+    isAnswered && props.answers[props.yourAnswer] === props.correctAnswer;
+
   const choices = props.answers.map((ans, index) => {
+    const isCorrect = ans === props.correctAnswer;
+    const isSelected = props.yourAnswer === index;
+    const isIncorrectPick = props.isChecked && isSelected && !isCorrect;
+
     const className = clsx(
       "choice-btn",
-      !props.isChecked && props.yourAnswer === index && "selected",
-      props.isChecked && ans === props.correctAnswer && "correct",
-      props.isChecked &&
-        props.yourAnswer === index &&
-        ans !== props.correctAnswer &&
-        "incorrect",
+      !props.isChecked && isSelected && "selected",
+      props.isChecked && isCorrect && "correct",
+      isIncorrectPick && "incorrect",
     );
-    const isDisabled = props.isChecked && className !== "choice-btn correct";
+
+    // Text announced with the answer so state is not conveyed by colour alone
+    let stateNote = "";
+    if (props.isChecked && isCorrect) {
+      stateNote = isSelected ? " (your answer, correct)" : " (correct answer)";
+    } else if (isIncorrectPick) {
+      stateNote = " (your answer, incorrect)";
+    }
+
     return (
       <button
+        type="button"
         className={className}
         key={index}
-        id={props.id}
         onClick={() => props.selectAnswer(props.id, index)}
-        disabled={isDisabled}
-        aria-label={`Currently selected answer: ${he.decode(ans)}`}
-        aria-disabled={isDisabled}
+        disabled={props.isChecked}
+        aria-pressed={isSelected}
       >
         {he.decode(ans)}
+        {stateNote && <span className="sr-only">{stateNote}</span>}
+        {props.isChecked && (isCorrect || isIncorrectPick) && (
+          <span aria-hidden="true">{isCorrect ? " ✓" : " ✗"}</span>
+        )}
       </button>
     );
   });
 
+  let resultText = null;
+  if (props.isChecked) {
+    const correctText = he.decode(props.correctAnswer);
+    if (answeredCorrectly) {
+      resultText = "Correct!";
+    } else if (isAnswered) {
+      resultText = `Incorrect. The correct answer is ${correctText}.`;
+    } else {
+      resultText = `Not answered. The correct answer is ${correctText}.`;
+    }
+  }
+
   return (
     <div className="question-wrapper">
-      <h3>{props.question}</h3>
-      <div className="choice-wrapper">{choices}</div>
-      {props.isChecked && (
-        <section className="sr-only" aria-live="polite" role="status">
-          <p>
-            {props.answers[props.yourAnswer] === props.correctAnswer
-              ? `Correct! ${props.correctAnswer} is the right answer.`
-              : `Sorry, the correct answer is ${props.correctAnswer}`}
-          </p>
-        </section>
-      )}
+      <h2 id={headingId}>{props.question}</h2>
+      <div className="choice-wrapper" role="group" aria-labelledby={headingId}>
+        {choices}
+      </div>
+      {resultText && <p className="result-text">{resultText}</p>}
     </div>
   );
 }
